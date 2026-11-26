@@ -12,7 +12,7 @@ void main() {
       final book = Book(
         id: 'b1',
         title: 'Dart Basics',
-        author: 'A. Kim',
+        author: 'A. lola',
         totalPages: 100,
       );
 
