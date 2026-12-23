@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import '../model/book.dart';
 import '../model/reading_progress.dart';
@@ -24,17 +26,16 @@ class _BookTileState extends State<BookTile>{
 
   @override
   Widget build(BuildContext context) {
-    return Container(height: 250, 
-    child: Column(children: [
-      Row(children: [
-        SizedBox(height: 150, width: 150), // Placeholder for Image
-        // Title, Author and Status
+    return SizedBox(
+    child: Row(children: [
+      Column(children: [
+        Row(children: [Image.asset((widget.b.coverImagePath != null) ? widget.b.coverImagePath! : 'lib/assets/placeholderImage.png', height: 200, width: 200, fit: BoxFit.cover),
         Column(children: [
           Text('${widget.b.title} - ${widget.b.author}'),
           Text(handleCurrentStatus(widget.b.readingProgress.currentStatus))
-        ],)
+        ],)],)
         // Buttons
-        , Column(children: [
+        , Row(children: [
           ElevatedButton(onPressed: () {}, child: Text('Details')), // Not in the scope
           ElevatedButton(onPressed: () {}, child: Text('Progress'))
         ],)

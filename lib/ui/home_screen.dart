@@ -15,7 +15,11 @@ class _HomeScreenState extends State<HomeScreen> {
   BookService b = BookService();
 
   void handleAddBook() {
-    Navigator.push(context, MaterialPageRoute(builder: ((context) => AddBookScreen())));
+    Navigator.push(context, MaterialPageRoute(builder: ((context) => AddBookScreen(onBookAdd: (p) {
+      setState(() {
+        b.bookList.add(p);
+      });
+    },))));
   }
 @override
   Widget build(BuildContext context) {
@@ -41,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
             TextButton.icon(onPressed: () {}, icon: Icon(Icons.favorite_border_rounded), label: Text('Favorites'))
           // This is where books are stored  
         ],))
-        , (b.bookList.isNotEmpty) ? ListView(children: [for (Book b in b.bookList) Expanded(child: BookTile(b: b))],) : Text('No Books')
+        , (b.bookList.isNotEmpty) ? SingleChildScrollView(child: Column(children: [for (Book b in b.bookList) BookTile(b: b)],),) : Text('No Books')
     ],),
     );
   }
