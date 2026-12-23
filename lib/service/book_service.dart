@@ -1,4 +1,4 @@
-import 'package:project/model/reading_progress.dart';
+import '../model/reading_progress.dart';
 
 import '../model/book.dart';
 
