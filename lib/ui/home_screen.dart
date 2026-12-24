@@ -4,8 +4,9 @@ import '../model/book.dart';
 import '../model/reading_progress.dart';
 import '../service/reading_progress_service.dart';
 import 'add_book_screen.dart';
-import 'book_cover.dart';
 import 'book_tile.dart';
+import './show_book_details.dart';
+import './reading_streak.dart';
 import 'reading_progress_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -77,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _service.recordReadingActivity(designOfThings, yesterday, 36);
   }
 
-  int get _totalPagesRead {
+  int gettotalPagesRead() {
     int total = 0;
     for (final Book book in _service.bookList) {
       total += book.readingProgress.currentpage;
@@ -137,9 +138,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showBookDetails(Book book) {
-    final int pagesLeft = book.totalPages - book.readingProgress.currentpage;
-    final int percent = book.readingProgress.percentage.round().clamp(0, 100);
-
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surface,
@@ -147,117 +145,12 @@ class _HomeScreenState extends State<HomeScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppColors.border,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    BookCover(
-                      book: book,
-                      width: 68,
-                      height: 100,
-                      borderRadius: 10,
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            book.title,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            book.author,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            '${book.readingProgress.currentpage} of ${book.totalPages} pages · $percent%',
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _DetailStatBox(
-                        label: 'Pages Left',
-                        value: '$pagesLeft',
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _DetailStatBox(
-                        label: 'Sessions',
-                        value: '${book.readingActivity.length}',
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _DetailStatBox(
-                        label: 'Favorite',
-                        value: book.isFavorite ? 'Yes' : 'No',
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      _handleOpenProgress(book);
-                    },
-                    icon: const Icon(Icons.trending_up_rounded, size: 19),
-                    label: const Text('Update Reading Progress'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+        return ShowBookDetails(book: book);
       },
     );
   }
 
   Widget _buildHeroStreakCard() {
-    final int currentStreak = _service.getCurrentStreak();
-    final int highestStreak = _service.getLongestStreak();
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -275,117 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: Stack(
-          children: [
-            Positioned(
-              right: -40,
-              top: -40,
-              child: Container(
-                width: 160,
-                height: 160,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.06),
-                ),
-              ),
-            ),
-            Positioned(
-              left: -30,
-              bottom: -50,
-              child: Container(
-                width: 130,
-                height: 130,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.accent.withValues(alpha: 0.14),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.local_fire_department_rounded,
-                              size: 15,
-                              color: Color(0xFFFFB26B),
-                            ),
-                            SizedBox(width: 5),
-                            Text(
-                              'READING STREAK',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.8,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '$_totalPagesRead pages read',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.82),
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _StreakMetric(
-                          label: 'Current Streak',
-                          value: '$currentStreak',
-                          unit: currentStreak == 1 ? 'day' : 'days',
-                          icon: Icons.local_fire_department_rounded,
-                          iconColor: const Color(0xFFFFA952),
-                        ),
-                      ),
-                      Container(
-                        width: 1,
-                        height: 44,
-                        color: Colors.white.withValues(alpha: 0.16),
-                      ),
-                      const SizedBox(width: 20),
-                      Expanded(
-                        child: _StreakMetric(
-                          label: 'Highest Streak',
-                          value: '$highestStreak',
-                          unit: highestStreak == 1 ? 'day' : 'days',
-                          icon: Icons.emoji_events_rounded,
-                          iconColor: const Color(0xFFF6D365),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: ReadingStreak(service: _service, totalPagesRead: gettotalPagesRead()),
     );
   }
 
@@ -690,107 +473,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _StreakMetric extends StatelessWidget {
-  final String label;
-  final String value;
-  final String unit;
-  final IconData icon;
-  final Color iconColor;
-
-  const _StreakMetric({
-    required this.label,
-    required this.value,
-    required this.unit,
-    required this.icon,
-    required this.iconColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.72),
-            fontSize: 12.5,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Icon(icon, color: iconColor, size: 22),
-            const SizedBox(width: 6),
-            Text(
-              value,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 32,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -1,
-                height: 1,
-              ),
-            ),
-            const SizedBox(width: 5),
-            Text(
-              unit,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.78),
-                fontSize: 13.5,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _DetailStatBox extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _DetailStatBox({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
       ),
     );
   }
