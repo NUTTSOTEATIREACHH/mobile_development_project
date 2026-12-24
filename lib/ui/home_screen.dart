@@ -7,6 +7,7 @@ import 'add_book_screen.dart';
 import 'book_tile.dart';
 import './show_book_details.dart';
 import './reading_streak.dart';
+import './filter_chip.dart';
 import 'reading_progress_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -145,7 +146,11 @@ class _HomeScreenState extends State<HomeScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        return ShowBookDetails(book: book);
+        return ShowBookDetails(book: book, onDelete: (p) {
+          setState(() {
+            _service.deleteBook(p.id);
+          });
+        },);
       },
     );
   }
@@ -178,42 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
     required VoidCallback onTap,
     IconData? icon,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primary : AppColors.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(
-            color: selected ? AppColors.primary : AppColors.border,
-            width: 1.2,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(
-                icon,
-                size: 14,
-                color: selected ? Colors.white : AppColors.accent,
-              ),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+    return FilterChipService(label: label, selected: selected, onTap: onTap, icon: icon);
   }
 
   @override

@@ -5,7 +5,8 @@ import '../main.dart';
 
 class ShowBookDetails extends StatefulWidget {
   final Book book;
-  const ShowBookDetails({super.key, required this.book});
+  final void Function(Book) onDelete;
+  const ShowBookDetails({super.key, required this.book, required this.onDelete});
 
   @override
   State<ShowBookDetails> createState() => _ShowBookDetailsState(); 
@@ -18,6 +19,11 @@ class _ShowBookDetailsState extends State<ShowBookDetails> {
 
   int getPercent() {
     return widget.book.readingProgress.percentage.round().clamp(0, 100);
+  }
+
+  void handleDelete() {
+    widget.onDelete(widget.book);
+    Navigator.pop(context);
   }
 
   @override
@@ -114,8 +120,7 @@ class _ShowBookDetailsState extends State<ShowBookDetails> {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      // Navigator.pop(context); // I want this to delete book
-                      // _handleOpenProgress(book);
+                      handleDelete();
                     },
                     icon: const Icon(Icons.delete, size: 19),
                     label: const Text('Remove Book'),
