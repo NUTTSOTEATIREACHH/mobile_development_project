@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../service/book_service.dart';
-import '../ui/book_tile.dart';
-import '../ui/add_book_screen.dart';
+import 'book_tile.dart';
+import 'add_book_screen.dart';
 import '../model/book.dart';
 
 class HomeScreen extends StatefulWidget {

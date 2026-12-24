@@ -1,5 +1,5 @@
-import './reading_progress.dart';
-import './reading_activity.dart';
+import 'reading_progress.dart';
+import 'reading_activity.dart';
 
 class Book {
     final String id;

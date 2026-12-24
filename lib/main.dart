@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import './ui/home_screen.dart';
+import 'ui/home_screen.dart';
 
 void main() {
   runApp(

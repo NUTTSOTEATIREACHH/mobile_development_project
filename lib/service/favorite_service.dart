@@ -1,4 +1,4 @@
-import './book_service.dart';
+import 'book_service.dart';
 import '../model/book.dart';
 
 class FavoriteService extends BookService {

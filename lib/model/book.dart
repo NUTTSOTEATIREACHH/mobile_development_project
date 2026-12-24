@@ -1,5 +1,5 @@
-import './reading_progress.dart';
-import './reading_activity.dart';
+import 'reading_progress.dart';
+import 'reading_activity.dart';
 import 'package:uuid/uuid.dart';
 
 const uuid = Uuid();
