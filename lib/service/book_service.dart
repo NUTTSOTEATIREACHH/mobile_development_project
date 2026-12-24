@@ -24,16 +24,18 @@ class BookService {
     found.author = book.author;
 
     if (found.readingProgress.currentpage > book.totalPages) {
-      throw Exception('Book total page cannot be larger than current page');
+      throw Exception('Book total pages cannot be smaller than current page.');
     }
 
     // Recalculate Total Pages
     found.totalPages = book.totalPages;
     found.readingProgress.percentage = (found.readingProgress.currentpage / found.totalPages) * 100;
-    if (book.readingProgress.percentage == 100) {
+    if (found.readingProgress.percentage == 100) {
       found.readingProgress.currentStatus = status.finished;
+    } else if (found.readingProgress.percentage > 0) {
+      found.readingProgress.currentStatus = status.reading;
     } else {
-      found.readingProgress.currentStatus = status.finished;
+      found.readingProgress.currentStatus = status.unread;
     }
 
     bookList[bookList.indexWhere((p) => p.id == found.id)] = found;
